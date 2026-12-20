@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sagedl"
+dynamic = ["version"]
+description = "Download new documents from the Sage HR employee portal with proper filenames"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27",
+    "keyring>=24",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+sagedl = "sagedl.cli:main"
+
+[tool.hatch.version]
+path = "src/sagedl/__init__.py"
+
+[tool.hatch.envs.default]
+path = ".venv"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sagedl"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
